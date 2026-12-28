@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Hahmlet:wght@400;500;600;700;800&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<title>조영준의 포트폴리오</title>
+<style>
+:root{--c1:#2A4343;--c2:#416B66;--c3:#646756;--c4:#F1D49A;--c5:#D35E36;--c6:#C0C29D;--bg:#dcdcc6;--hint:#4c5145}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#dcdcc6;--hint:#4c5145}}
+:root[data-theme="dark"]{--bg:#dcdcc6;--hint:#4c5145}
+*{box-sizing:border-box}
+:root{color-scheme:only light}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--c6);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-0.01em;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+</style>
+</head>
+<body>
+<main>
+<div style="min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;perspective:1600px;touch-action:pan-y" id="stage">
+<div id="bc" style="position:relative;display:grid;width:min(760px,100%,calc((100dvh - 120px) * 1.8));aspect-ratio:9/5;transform-style:preserve-3d;container-type:inline-size">
+<div class="face a" id="faceA" role="button" tabindex="0" aria-label="명함 뒤집기">
+<span class="corner tl">security</span>
+<span class="corner tc" aria-hidden="true">X</span>
+<span class="corner tr">cognitive science</span>
+<h1 class="name">조영준</h1>
+<span class="flipcue" aria-hidden="true"><span class="fc-t">more</span><svg class="fc-svg" viewBox="0 0 40 12" aria-hidden="true"><path d="M1 6H38M33 1.5L38 6L33 10.5" fill="none" stroke="#D35E36" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>
+<p class="meta-a"><span class="school">향동고등학교</span><br><a class="cl" href="mailto:mukgore20@gmail.com" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">mukgore20@gmail.com</a><br><a class="cl" href="https://github.com/mukgore" target="_blank" rel="noopener" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">github.com/mukgore</a><br><a class="cl" href="https://www.instagram.com/mukgore20/" target="_blank" rel="noopener" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">@mukgore20</a></p>
+</div>
+<div class="face b" id="faceB" aria-hidden="true">
+<div class="bar">
+<button class="back" id="backBtn" type="button">← 뒤로</button>
+<span class="crumb" id="crumb">portfolio</span>
+</div>
+<div class="viewport" id="viewport"></div>
+</div>
+</div>
+<p class="hint" id="hint">명함을 움직여 보고, 눌러서 뒤집어 보세요</p>
+</div>
+</main>
+
+<style>
+#bc{transition:transform .12s ease-out;will-change:transform}
+#bc.flipping{transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.face{grid-area:1/1;position:relative;overflow:hidden;border-radius:6px;background:var(--c1);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1px 1px rgba(0,0,0,.25),0 22px 44px rgba(20,30,30,.35);min-height:0}
+.face:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px),radial-gradient(rgba(0,0,0,.08) 1px,transparent 1px);background-size:3px 3px,5px 5px;background-position:0 0,1px 2px}
+.face[aria-hidden="true"]{pointer-events:none}
+.glare{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(241,212,154,.16),transparent 55%)}
+.a{cursor:pointer;outline:none}
+.a:focus-visible{box-shadow:0 0 0 3px var(--c4),0 22px 44px rgba(20,30,30,.35)}
+.corner{position:absolute;top:6cqw;font-family:Outfit,sans-serif;font-weight:400;font-size:clamp(11px,2.6cqw,18px);color:var(--c6);letter-spacing:.01em}
+.tl{left:6.5cqw}.tr{right:6.5cqw}.tc{left:50%;transform:translateX(-50%);color:var(--c5)}
+.name{position:absolute;right:6cqw;bottom:4.5cqw;margin:0;font-weight:700;font-size:clamp(44px,17cqw,132px);line-height:1;letter-spacing:-0.07em;color:var(--c5)}
+.meta-a{position:absolute;left:6.5cqw;bottom:5.4cqw;margin:0;font-family:Outfit,Pretendard,sans-serif;font-size:clamp(9.5px,1.95cqw,14px);line-height:1.6;color:var(--c6)}
+.meta-a .school{color:var(--c4);font-family:Pretendard,sans-serif;font-weight:600}
+.b{transform:rotateY(180deg);display:flex;flex-direction:column}
+.bar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:4.6cqw 6.5cqw 0;flex:none}
+.back{font:inherit;font-family:Outfit,Pretendard,sans-serif;font-size:clamp(11px,2.3cqw,16px);color:var(--c4);background:none;border:0;padding:0;cursor:pointer}
+.back:hover,.back:focus-visible{color:var(--c5);outline:none}
+.crumb{font-family:Outfit,Pretendard,sans-serif;font-size:clamp(11px,2.3cqw,16px);color:var(--c6)}
+.viewport{position:relative;z-index:3;flex:1;min-height:0;overflow:auto;padding:3cqw 6.5cqw 5cqw;scrollbar-width:thin;scrollbar-color:var(--c2) transparent}
+.view{animation:vin .35s ease both}
+@keyframes vin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.view.backward{animation-name:vback}
+@keyframes vback{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.hint{margin:18px 0 0;font-size:13px;color:var(--hint);text-align:center}
+@media (prefers-reduced-motion: reduce){#bc,#bc.flipping{transition:none}.view{animation:none}}
+</style>
+
+<style>
+.rows{display:flex;flex-direction:column;justify-content:flex-end;min-height:100%}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:4cqw;width:100%;font:inherit;text-align:left;background:none;border:0;border-bottom:1px solid rgba(192,194,157,.16);padding:1.3cqw 0;cursor:pointer;color:var(--c6)}
+.row:last-child{border-bottom:0}
+.row .k{font-family:Outfit,Pretendard,sans-serif;font-size:clamp(12px,2.7cqw,19px);color:var(--c4)}
+.row .v{font-family:Outfit,Pretendard,sans-serif;font-size:clamp(11px,2.5cqw,18px);color:var(--c6);text-align:right}
+.row:hover .k,.row:focus-visible .k{color:var(--c5)}
+.row:hover .v,.row:focus-visible .v{color:var(--c4)}
+.row:focus-visible{outline:none}
+.rows.list{justify-content:flex-start}
+.rows.list .row .v:after{content:" →";color:var(--c3)}
+.leaf h2{margin:0 0 1.6cqw;font-size:clamp(15px,3.4cqw,26px);color:var(--c4);letter-spacing:-0.03em;font-weight:700}
+.leaf .sub{margin:0 0 2.4cqw;font-family:Outfit,Pretendard,sans-serif;font-size:clamp(10.5px,2cqw,14px);color:var(--c3)}
+.leaf p,.leaf li{font-size:clamp(12px,2.35cqw,16px);line-height:1.7;color:var(--c6);margin:0}
+.leaf p+p{margin-top:1.6cqw}
+.leaf b{color:var(--c4);font-weight:600}
+.leaf ul{margin:0;padding:0;list-style:none}
+.leaf li{padding:1cqw 0;border-bottom:1px solid rgba(192,194,157,.14)}
+.leaf li:last-child{border-bottom:0}
+.leaf li span{display:block;font-size:.86em;color:var(--c3)}
+.leaf a{color:var(--c4);text-decoration:none;border-bottom:1px solid var(--c2)}
+.leaf a:hover{color:var(--c5);border-color:var(--c5)}
+.leaf svg{display:block;width:100%;height:auto;margin:1cqw 0 1.6cqw}
+.leaf .cap{font-size:clamp(10.5px,2cqw,14px);color:var(--c3)}
+.tl2 li{position:relative;padding-left:3cqw}
+.tl2 li:before{content:"";position:absolute;left:0;top:2.1cqw;width:1.2cqw;height:1.2cqw;min-width:6px;min-height:6px;border-radius:50%;background:var(--c5)}
+</style>
+
+<template id="v-root" data-crumb="portfolio">
+<div class="rows">
+<button class="row" data-go="v-about"><span class="k">소개</span><span class="v">되고 싶은 연구자</span></button>
+<button class="row" data-go="v-research"><span class="k">연구</span><span class="v">가려진 손동작 캡차</span></button>
+<button class="row" data-go="v-results"><span class="k">결과</span><span class="v">직접 공격해 본 결과</span></button>
+<button class="row" data-go="v-awards"><span class="k">수상</span><span class="v">전국과학전람회 특상 외</span></button>
+<button class="row" data-go="v-projects"><span class="k">프로젝트</span><span class="v">개인 · 학교</span></button>
+</div>
+</template>
+
+<template id="v-research" data-crumb="연구">
+<div class="rows list">
+<button class="row" data-go="r-what"><span class="k">어떤 문제인가</span><span class="v">사람은 채우고 AI는 못 채움</span></button>
+<button class="row" data-go="r-fig"><span class="k">그림으로 보기</span><span class="v">가림원</span></button>
+<button class="row" data-go="r-why"><span class="k">왜 손이고 움직임인가</span><span class="v">설계 논거</span></button>
+<button class="row" data-go="r-mine"><span class="k">내가 정한 것</span><span class="v">설계 결정</span></button>
+<button class="row" data-go="r-path"><span class="k">자라 온 길</span><span class="v">중학교부터 KSEF까지</span></button>
+<button class="row" data-go="r-out"><span class="k">연구 밖으로</span><span class="v">메일 · 특허 · 데모</span></button>
+</div>
+</template>
+
+<template id="r-what" data-crumb="연구 · 문제">
+<div class="leaf">
+<h2>가려진 손동작 캡차</h2>
+<p class="sub">Masked Hand Motion CAPTCHA · 개인 연구 · 2025~현재</p>
+<p>사용자는 손바닥이 가려진 손동작 영상을 보고 웹캠 앞에서 실시간으로 따라 합니다. 사람은 끝까지 보이지 않는 부분을 앞뒤 움직임으로 채워 넣지만(비양상적 완성, amodal completion), 프레임을 한 장씩 따로 보는 손 인식 모델은 그 정보를 원리적으로 얻기 어렵다는 차이를 노렸습니다.</p>
+<p>채점은 관절 궤적 유사도(DTW), 가속도, 관절 각도를 묶어 사람다운 따라 하기인지 판정합니다. 동작은 8종으로 늘렸고, 동작을 역재생해 무작위성을 만들었습니다.</p>
+</div>
+</template>
+
+<template id="r-fig" data-crumb="연구 · 그림">
+<div class="leaf">
+<h2>그림으로 보기</h2>
+<svg viewBox="0 0 640 300" role="img" aria-label="가림원이 손바닥을 가린 손 동작 그림">
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#416B66" opacity=".35"/>
+<g transform="translate(40,10)">
+<text x="110" y="28" text-anchor="middle" font-size="15" fill="#C0C29D">① 목표 동작</text>
+<g stroke="#F1D49A" stroke-width="4" stroke-linecap="round" fill="none">
+<path d="M110 260 L70 220 L48 188 L34 160 L24 136"/><path d="M110 260 L84 160 L78 118 L74 88 L72 64"/><path d="M110 260 L112 154 L112 108 L112 76 L112 50"/><path d="M110 260 L138 160 L146 120 L150 92 L152 70"/><path d="M110 260 L160 178 L176 148 L186 126 L194 108"/>
+</g>
+<g fill="#F1D49A"><circle cx="110" cy="260" r="6"/><circle cx="24" cy="136" r="5"/><circle cx="72" cy="64" r="5"/><circle cx="112" cy="50" r="5"/><circle cx="152" cy="70" r="5"/><circle cx="194" cy="108" r="5"/></g>
+</g>
+<path d="M255 150 L300 150" stroke="#C0C29D" stroke-width="2"/><path d="M300 144 L310 150 L300 156z" fill="#C0C29D"/>
+<g transform="translate(320,10)">
+<text x="110" y="28" text-anchor="middle" font-size="15" fill="#C0C29D">② 손바닥을 가린 채 제시</text>
+<g stroke="#F1D49A" stroke-width="4" stroke-linecap="round" fill="none">
+<path d="M48 188 L34 160 L24 136"/><path d="M78 118 L74 88 L72 64"/><path d="M112 108 L112 76 L112 50"/><path d="M146 120 L150 92 L152 70"/><path d="M176 148 L186 126 L194 108"/>
+</g>
+<circle cx="110" cy="190" r="82" fill="#D35E36"/>
+<text x="110" y="186" text-anchor="middle" font-size="14" fill="#2A4343" font-weight="700">가림원</text>
+<text x="110" y="206" text-anchor="middle" font-size="12" fill="#2A4343">안 보이는 부분은</text>
+<text x="110" y="222" text-anchor="middle" font-size="12" fill="#2A4343">사람이 머릿속으로 채움</text>
+</g>
+</svg>
+<p class="cap">손목에서 9번 관절까지 거리에 비례해 커지는 원이 손바닥을 가립니다. 사람은 이어지는 움직임을 보며 가려진 부분을 채워 따라 합니다.</p>
+</div>
+</template>
+
+<template id="r-why" data-crumb="연구 · 논거">
+<div class="leaf">
+<h2>왜 하필 '손'이고 '움직임'인가</h2>
+<p>글자는 단단한 물체라 시간을 넣어도 위치 맞히기 문제로 돌아가지만, 손은 마디가 많아 모양 자체가 변합니다.</p>
+<p>그리고 가린 것(손)과 입력하는 것(손)이 같아야 채점과 과제가 맞물립니다. 프레임 하나로는 가려진 부분을 정할 수 없지만, 이어지는 움직임을 보면 맞힐 수 있습니다.</p>
+</div>
+</template>
+
+<template id="r-mine" data-crumb="연구 · 설계">
+<div class="leaf">
+<h2>내가 직접 정한 것</h2>
+<ul>
+<li>손가락이 아닌 손바닥 가림</li>
+<li>손 크기에 비례하는 가림원</li>
+<li>역재생으로 만든 동작 무작위화</li>
+<li>3단계 순차 채점</li>
+<li>사용자 속도에 맞춘 연속 영상 모드</li>
+</ul>
+<p style="margin-top:1.6cqw">수식 정리와 코드 구현은 AI와 협업했고, 논문에 생성형 AI 활용 범위와 대화 기록을 함께 적었습니다.</p>
+</div>
+</template>
+
+<template id="r-path" data-crumb="연구 · 흐름">
+<div class="leaf">
+<h2>연구가 자라 온 길</h2>
+<ul class="tl2">
+<li>중학교 · 장애물 감지 가방<span>처음으로 만든 것을 사람의 불편과 연결해 봄</span></li>
+<li>중학교 · 정적 손 자세 CAPTCHA (팀)<span>과학기술정보통신부 장관상</span></li>
+<li>고1 · 동적 + 가림으로 확장 (개인)<span>정적 손 자세를 '가려진 움직임'으로 바꿈</span></li>
+<li>2026 · 경기도과학전람회 우수상<span>전국 본선 진출 24작품 중 하나 · 경기 일반고에서 유일한 진출</span></li>
+<li>2026.10 · 제72회 전국과학전람회 특상<span>전람회에서 CAPTCHA 주제 작품은 이전에 단 1점뿐이었음</span></li>
+<li>2026.12 · KSEF 국내분야 논문 제출<span>실패 원인 분석 중심으로 다시 씀 · 발표 심사 준비 중</span></li>
+<li>다음 · 화면 밖 감각으로 넓히기<span>가림 속 추정을 소리·촉각까지 넓혀 보려 함</span></li>
+</ul>
+</div>
+</template>
+
+<template id="r-out" data-crumb="연구 · 바깥">
+<div class="leaf">
+<h2>연구 밖으로 나가 본 일</h2>
+<ul>
+<li>지식재산처 심사관 멘토링을 받으며 특허 출원 방향 검토</li>
+<li>관련 논문 저자들(GESTCHA, 손동작 CAPTCHA 리뷰, 가려진 문자 CAPTCHA, 형태 완성 비교 연구)에게 영어 요약과 함께 직접 메일</li>
+<li>시각장애인용 음성 버전 제작<span>음 높이에 따라 손을 펴고 쥐는 방식</span></li>
+<li>데모 <a href="https://handcaptcha.onrender.com">handcaptcha.onrender.com</a> · 음성 버전 <a href="https://handcaptcha-audio.onrender.com/audio-finger/">handcaptcha-audio</a></li>
+</ul>
+</div>
+</template>
+
+<template id="v-results" data-crumb="결과">
+<div class="rows list">
+<button class="row" data-go="x-chart"><span class="k">점수와 시간</span><span class="v">사람 vs HaMeR</span></button>
+<button class="row" data-go="x-def"><span class="k">막아낸 것</span><span class="v">MediaPipe · 사용성</span></button>
+<button class="row" data-go="x-break"><span class="k">뚫린 것</span><span class="v">그리고 배운 원칙</span></button>
+<button class="row" data-go="x-honest"><span class="k">정직하게 읽기</span><span class="v">평균이 지운 신호</span></button>
+</div>
+</template>
+
+<template id="x-chart" data-crumb="결과 · 그래프">
+<div class="leaf">
+<h2>점수와 시간</h2>
+<svg viewBox="0 0 640 250" role="img" aria-label="사람과 HaMeR의 점수와 풀이 시간 비교 그래프">
+<text x="10" y="26" font-size="16" font-weight="600" fill="#F1D49A">CAPTCHA 점수 (높을수록 사람답다고 판정)</text>
+<text x="10" y="62" font-size="14" fill="#C0C29D">사람 18명 평균</text>
+<rect x="150" y="48" width="292" height="22" rx="3" fill="#C0C29D"/>
+<text x="452" y="64" font-size="14" fill="#C0C29D">0.663</text>
+<text x="10" y="96" font-size="14" fill="#C0C29D">HaMeR 공격</text>
+<rect x="150" y="82" width="318" height="22" rx="3" fill="#D35E36"/>
+<text x="478" y="98" font-size="14" fill="#C0C29D">0.722</text>
+<text x="10" y="150" font-size="16" font-weight="600" fill="#F1D49A">한 번 푸는 데 걸린 시간</text>
+<text x="10" y="186" font-size="14" fill="#C0C29D">사람 평균</text>
+<rect x="150" y="172" width="6" height="22" rx="3" fill="#C0C29D"/>
+<text x="166" y="188" font-size="14" fill="#C0C29D">12.7초</text>
+<text x="10" y="220" font-size="14" fill="#C0C29D">HaMeR (Colab)</text>
+<rect x="150" y="206" width="440" height="22" rx="3" fill="#D35E36"/>
+<text x="500" y="222" font-size="14" fill="#2A4343" font-weight="700">약 21분</text>
+</svg>
+<p class="cap">점수로는 HaMeR가 사람을 넘었습니다. 대신 시간이 약 100배 걸려 비용으로는 방어하는 셈입니다.</p>
+</div>
+</template>
+
+<template id="x-def" data-crumb="결과 · 방어">
+<div class="leaf">
+<h2>막아낸 것</h2>
+<p>MediaPipe 공격은 기준치 0.2에서 <b>사람 100% 통과, 봇 0% 통과</b>로 막았습니다.</p>
+<p>사용성 설문(SUS, 21명)은 <b>73.3점(B등급)</b>이었습니다.</p>
+</div>
+</template>
+
+<template id="x-break" data-crumb="결과 · 공격">
+<div class="leaf">
+<h2>뚫린 것, 그리고 배운 것</h2>
+<p>학습도 랜드마크도 없이 가림원 둘레 피부색만 읽는 공격이 16개 조합 중 14개를 맞혔고, 생체 제약으로 관절을 역산하는 공격도 대부분 통과했습니다.</p>
+<p>여기서 원칙 하나를 얻었습니다. <b>"원이 정답의 함수라면, 원 자체가 정답을 흘리는 통로가 된다."</b></p>
+</div>
+</template>
+
+<template id="x-honest" data-crumb="결과 · 해석">
+<div class="leaf">
+<h2>결과를 정직하게 읽기</h2>
+<p>사람과 모델을 가르는 신호는 특정 순간, 특정 관절에 몰려 있었습니다. HaMeR는 손가락이 접혀 가림원 안으로 들어간 순간에 40~54° 틀렸고, 같은 순간 사람 18명은 모두 관문을 통과했습니다. 그런데 채점식이 시간과 관절을 모두 평균하면서 그 신호를 지웠습니다.</p>
+<p>그래서 판정 기준값을 "사전 근거 없이 정한 실험 당시 값"이라고 밝히고, 통과율보다 분포 비교와 기준값 탐색에 무게를 두어 서술했습니다.</p>
+</div>
+</template>
+
+<template id="v-awards" data-crumb="수상 · 활동">
+<div class="leaf">
+<h2>수상 · 활동</h2>
+<ul>
+<li>KSEF 국내분야 논문 제출<span>발표 심사 준비 중</span></li>
+<li>제72회 전국과학전람회 특상<span>산업 및 에너지, SW·IT 융합</span></li>
+<li>제4회 글로벌 과학대장정 스위스<span>CERN, ETH Zürich, Empa, Technorama</span></li>
+<li>경기도과학전람회 우수상</li>
+<li>KAIST IP영재기업인교육원 17기</li>
+<li>과학기술정보통신부 장관상<span>2025년 대학부설 과학영재교육원 사사과정 연구성과 발표대회 · 중학교 팀 CAPTCHA 연구</span></li>
+<li>동국대학교 과학영재교육원 미래연구자상 대상 및 총장상</li>
+<li>동국대학교 과학영재교육원 수료<span>정보과학, 중등심화 및 중등사사</span></li>
+<li>LG AI 청소년 캠프 1기 수료</li>
+</ul>
+</div>
+</template>
+
+<template id="v-projects" data-crumb="프로젝트">
+<div class="rows">
+<button class="row" data-go="v-proj-personal"><span class="k">개인 프로젝트</span><span class="v">직접 시작한 열네 가지</span></button>
+<button class="row" data-go="v-proj-school"><span class="k">학교 프로젝트</span><span class="v">수행평가 · 세특 열여섯 가지</span></button>
+</div>
+</template>
+
+<template id="v-proj-school" data-crumb="프로젝트 · 학교">
+<div class="rows list">
+<button class="row" data-go="s-chun"><span class="k">춘향전 속 정절</span><span class="v">국어</span></button>
+<button class="row" data-go="s-power"><span class="k">화력 · 핵발전소 비교</span><span class="v">통합과학</span></button>
+<button class="row" data-go="p-logic"><span class="k">집합과 논리회로</span><span class="v">공통수학2</span></button>
+<button class="row" data-go="s-captcha"><span class="k">사람과 AI의 차이</span><span class="v">통합과학</span></button>
+<button class="row" data-go="s-semi"><span class="k">반도체 소자의 원리</span><span class="v">통합과학</span></button>
+<button class="row" data-go="s-alkali"><span class="k">같은 족 원소 실험 설계</span><span class="v">통합과학</span></button>
+<button class="row" data-go="s-ethic"><span class="k">진화생물학과 보편 윤리</span><span class="v">통합사회</span></button>
+<button class="row" data-go="s-metro"><span class="k">수도권 집중</span><span class="v">통합사회</span></button>
+<button class="row" data-go="s-res"><span class="k">자원과 부, 수소 발전</span><span class="v">통합사회</span></button>
+<button class="row" data-go="s-aigrade"><span class="k">AI · 교사 협력 채점</span><span class="v">국어</span></button>
+<button class="row" data-go="s-brain"><span class="k">사람의 뇌와 AI의 뇌</span><span class="v">공통영어2</span></button>
+<button class="row" data-go="s-nie"><span class="k">손 스캔 reCAPTCHA 기사</span><span class="v">영어 NIE</span></button>
+<button class="row" data-go="s-tech"><span class="k">기술은 소통을 약하게 하는가</span><span class="v">영어</span></button>
+<button class="row" data-go="s-snow"><span class="k">『눈길』 읽기</span><span class="v">국어</span></button>
+<button class="row" data-go="s-copy"><span class="k">복붙형 AI 사용</span><span class="v">영어B</span></button>
+<button class="row" data-go="s-poem"><span class="k">노력의 과정과 결과</span><span class="v">국어</span></button>
+</div>
+</template>
+
+<template id="s-chun" data-crumb="학교 · 01"><div class="leaf"><h2>춘향전 속 정절은 생존에 유리했을까</h2><p class="sub">국어 · 고전문학 심화 탐구 · 2학기</p><p>부성 불확실성 같은 진화생물학 가설로 정절 가치관을 설명해 보려 했지만, 조선 후기 열녀가 급증한 것은 번식상 이익만으로는 설명되지 않았습니다. 국가 권력과 유교 이념이 그 가치를 강요하고 보상했기 때문이라는 결론에 닿았습니다.</p></div></template>
+<template id="s-power" data-crumb="학교 · 02"><div class="leaf"><h2>화력 · 핵발전소 비교</h2><p class="sub">통합과학 · 모둠 조사 · 2학기</p><p>화력은 싸고 빨리 짓지만 이산화탄소와 대기오염을, 핵발전은 적은 연료로 큰 전력을 내지만 방사성 폐기물과 사고 위험을 안고 있습니다. 발전소 제어가 AI보다 논리회로 자동 제어에 기대는 것은 오류가 없어야 하기 때문이라고 보고, 상황마다 맞는 방식이 따로 있다고 정리했습니다.</p></div></template>
+<template id="s-captcha" data-crumb="학교 · 03"><div class="leaf"><h2>사람과 AI의 차이: CAPTCHA를 중심으로</h2><p class="sub">통합과학 · 발표</p><p>손에 가림막 하나를 넣자 MediaPipe의 따라 하기 점수는 100점 만점에 10점 정도로 떨어졌지만, 사람은 거의 흔들리지 않았습니다. 사람이 잘하는 이유를 가려진 부분 추정(amodal completion)과 예측 부호화로 설명하고, 맞춤형 모델에는 결국 뚫릴 수 있어도 범용성에서는 아직 AI가 사람을 따라오지 못한다고 결론지었습니다.</p></div></template>
+<template id="s-semi" data-crumb="학교 · 04"><div class="leaf"><h2>반도체 소자는 왜 그런 기능을 할까</h2><p class="sub">통합과학 · 자율주제발표</p><p>다이오드는 p형과 n형이 맞닿아 전자가 한 방향으로만 쉽게 흐르고, MOSFET은 절연된 게이트의 전기장만으로 채널을 열고 닫는 스위치입니다. 이 스위치로 논리값을 전기 신호로 바꾸는 것이 컴퓨터 동작의 시작이라는 데까지 이었습니다.</p></div></template>
+<template id="s-alkali" data-crumb="학교 · 05"><div class="leaf"><h2>같은 족 원소의 닮음 확인하기</h2><p class="sub">통합과학 · 실험 설계</p><p>알칼리 금속(리튬·나트륨·칼륨)의 공통점인 물과의 높은 반응성을 보려고, 금속 종류만 바꾸고 질량·물의 양·시간은 고정한 채 페놀프탈레인 색으로 반응 정도를 비교하는 실험을 설계했습니다. 다른 족인 마그네슘과의 대조 실험도 함께 넣었습니다.</p></div></template>
+<template id="s-ethic" data-crumb="학교 · 06"><div class="leaf"><h2>진화생물학으로 보는 보편 윤리</h2><p class="sub">통합사회 · 심화 탐구 보고서</p><p>생존에 유리한 것만 보편 윤리가 되었는가라는 질문에 "그렇지 않다"고 답했습니다. 트롤리 딜레마처럼 진화의 영향을 받는 판단도 있지만, 도덕 판단을 하는 능력이 진화의 산물이라고 해서 그 판단의 내용까지 진화의 산물이라고 할 수는 없기 때문입니다.</p></div></template>
+<template id="s-metro" data-crumb="학교 · 07"><div class="leaf"><h2>수도권 집중, 평등인가 자유인가</h2><p class="sub">통합사회 · 모둠 보고서</p><p>롤스의 무지의 베일을 근거로 하이에크의 자유헌정론보다 인프라 평등이 더 중요하다고 주장했습니다. 사람들이 지역균형은 원하면서도 강제 이전은 꺼린다는 점을 바탕으로, 지방대 공공기관 계약학과(교육과 일자리를 함께)와 지역 문화 발전 정책을 제안했습니다.</p></div></template>
+<template id="s-res" data-crumb="학교 · 08"><div class="leaf"><h2>자원이 있는데 왜 부유하지 않을까</h2><p class="sub">통합사회 · 수업 연계 조사</p><p>콩고는 자원 밖 산업이 작고, 전력 부족으로 고부가 가공이 어렵고, 광업은 일자리를 적게 만듭니다. 코발트의 가치도 선진국이 만들었듯, 자원보다 가치를 만드는 방법을 아는 나라가 잘산다고 정리했습니다. 수소 발전도 수소를 얻는 방식에 따라 친환경 여부가 갈린다는 점을 함께 조사했습니다.</p></div></template>
+<template id="s-aigrade" data-crumb="학교 · 09"><div class="leaf"><h2>AI와 교사가 함께 하는 서논술형 채점</h2><p class="sub">국어 · 발표와 토론</p><p>AI와 교사가 함께 채점하면 교사 혼자보다 일관성이 높고(QWK 약 0.77), 학생에게 줄 피드백도 풍부해진다고 주장했습니다. 최종 판단은 사람이 하고 단계적으로 도입하면 된다고 반론에 답했습니다.</p></div></template>
+<template id="s-brain" data-crumb="학교 · 10"><div class="leaf"><h2>사람의 뇌와 AI의 뇌</h2><p class="sub">공통영어2 · AI 이슈 토론과 글쓰기</p><p>사람과 AI는 결과는 비슷하지만 배우는 방식이 다르다고 답했습니다. CAPTCHA가 많이 뚫릴 만큼 행동은 닮았지만, AI는 많은 데이터가 필요하고 사람은 적은 경험으로도 새 아이디어를 찾기 때문입니다.</p></div></template>
+<template id="s-nie" data-crumb="학교 · 11"><div class="leaf"><h2>손 스캔 reCAPTCHA 기사 읽기</h2><p class="sub">영어 · NIE 활동</p><p>구글이 웹캠으로 손의 21개 점을 읽는 reCAPTCHA를 시험했지만 손 사진 한 장으로 뚫렸다는 기사를 읽었습니다. 멈춘 모양은 사진으로 흉내 낼 수 있다는 점에서, 움직임과 가림을 쓰는 제 연구의 방향과 연결했습니다.</p></div></template>
+<template id="s-tech" data-crumb="학교 · 12"><div class="leaf"><h2>기술은 소통을 약하게 하는가</h2><p class="sub">영어 · 찬반 의견 발표</p><p>반대했습니다. SNS로 다른 나라 사람과 이어지고, 미국 청소년 80%가 SNS로 친구와 더 연결됐다고 느끼며, 음성을 글자로 바꾸는 앱이 듣기 어려운 사람의 대화를 돕습니다. 기술은 사람을 잇는 다리라고 결론지었습니다.</p></div></template>
+<template id="s-snow" data-crumb="학교 · 13"><div class="leaf"><h2>『눈길』 읽기</h2><p class="sub">국어 · 현대소설</p><p>역순행적 구성과 치자나무·아침 햇살 같은 상징 속에서, 어머니의 헌신적인 사랑과 그것을 뒤늦게 깨닫는 아들을 읽었습니다. 화자의 방어기제를 『이기적 유전자』의 생존 전략과 엮어 보는 질문도 던졌습니다.</p></div></template>
+<template id="s-copy" data-crumb="학교 · 14"><div class="leaf"><h2>복붙형 AI 사용과 사고력</h2><p class="sub">영어B · 사회 현안 발표 · 1학기</p><p>학생 62%가 숙제에 AI를 쓰고, 결과를 그대로 붙여 넣으면 자기효능감이 떨어진다는 연구를 근거로 들었습니다. 금지 대신 학생에게 되묻는 AI를 도입하자고 제안했습니다. "AI should not be a shortcut, but a co-worker."</p></div></template>
+<template id="s-poem" data-crumb="학교 · 15"><div class="leaf"><h2>노력의 과정과 결과, 우리는 모두 달라</h2><p class="sub">국어 · 책 대화 보고서</p><p>이규리 시집 『최선은 이런 것이에요』의 「특별한 일」과 「생일」을 읽고, 사람마다 노력의 과정과 결과가 다르니 즐기며 노력하고 자신의 성장에서 기쁨을 찾는 것이 중요하다고 정리했습니다.</p></div></template>
+
+<template id="v-proj-personal" data-crumb="프로젝트 · 개인">
+<div class="rows list">
+<button class="row" data-go="p-win"><span class="k">창 안의 세 점 문제</span><span class="v">새 수학 문제</span></button>
+<button class="row" data-go="p-kobon"><span class="k">고본 삼각형 n=26</span><span class="v">Claude Code</span></button>
+<button class="row" data-go="p-audio"><span class="k">핸드캡차 음성 버전</span><span class="v">접근성</span></button>
+<button class="row" data-go="p-lego"><span class="k">LEGO SPIKE Prime 원격 조작</span><span class="v">Pybricks</span></button>
+<button class="row" data-go="p-char"><span class="k">인성 캠페인 기획</span><span class="v">학생 기획</span></button>
+<button class="row" data-go="p-rep"><span class="k">복제의 오류와 창의성</span><span class="v">팀 탐구</span></button>
+<button class="row" data-go="p-grade"><span class="k">AI 채점은 정당한가</span><span class="v">토론 논제</span></button>
+<button class="row" data-go="p-ht"><span class="k">캡차 공격·방어 논문</span><span class="v">공격 · 방어 · 검증</span></button>
+<button class="row" data-go="p-youth"><span class="k">청소년 활동 정보 격차</span><span class="v">IP CEO 캠프</span></button>
+<button class="row" data-go="p-bio"><span class="k">바이오하이브리드 관류 제어</span><span class="v">KAIST IP</span></button>
+<button class="row" data-go="p-logicj"><span class="k">논리의 정당성</span><span class="v">에세이</span></button>
+<button class="row" data-go="p-cnn"><span class="k">수질 CNN 분류</span><span class="v">MobileNetV2</span></button>
+<button class="row" data-go="p-flow"><span class="k">대화 흐름 시각화</span><span class="v">React · FastAPI</span></button>
+<button class="row" data-go="p-rocket"><span class="k">재사용 발사체와 특허</span><span class="v">특허 분석</span></button>
+</div>
+</template>
+
+<template id="p-win" data-crumb="프로젝트 · 01"><div class="leaf"><h2>창 안의 세 점 문제</h2><p class="sub">2026.12 · 새 수학 문제 설계</p><p>no-three-in-line 문제를 변형해, 한 직선 위의 세 점이 k×k 창 안에 함께 들어갈 때만 금지하는 새 문제를 만들었습니다. k=n/2부터 풀어 보려 계획을 세우는 중이며, 금지 조건과 목표는 직접 잡았습니다.</p></div></template>
+<template id="p-kobon" data-crumb="프로젝트 · 02"><div class="leaf"><h2>고본 삼각형 n=26</h2><p class="sub">2026.12 · Claude Code 협업 수학</p><p>선 n개로 만들 수 있는 겹치지 않는 삼각형의 최대 개수를 묻는 고본 삼각형 문제를 n=26에서 Claude Code와 탐색했습니다. 결과를 관련 논문의 수학자에게 보내 독립적으로 대조받았고, 논문과 코드 공개를 준비하고 있습니다.</p></div></template>
+<template id="p-audio" data-crumb="프로젝트 · 03"><div class="leaf"><h2>핸드캡차 음성 버전</h2><p class="sub">2026.12 · 접근성</p><p>보이지 않아도 풀 수 있도록, 음 높이에 따라 손을 펴고 쥐는 시각장애인용 음성 CAPTCHA를 만들었습니다. 카메라 위치와 행동 안내도 음성으로 합니다.</p></div></template>
+<template id="p-lego" data-crumb="프로젝트 · 04"><div class="leaf"><h2>LEGO SPIKE Prime 원격 조작</h2><p class="sub">2026.12 · Pybricks</p><p>컴퓨터에서 로봇 움직임을 직접 조작해 보고, 잘 안 된 부분의 보완책을 구상하고 있습니다.</p></div></template>
+<template id="p-char" data-crumb="프로젝트 · 05"><div class="leaf"><h2>인성 캠페인 기획</h2><p class="sub">2026.12 · 학생 기획단</p><p>구호만 있고 실천이 없는 캠페인의 원인을 '인성' 개념의 모호함에서 찾고, 정의부터 다시 세우는 순서로 기획했습니다. 자발적으로 모인 학생 열 몇 명이 기획·운영을 맡았습니다.</p></div></template>
+<template id="p-logic" data-crumb="프로젝트 · 06"><div class="leaf"><h2>집합과 논리회로</h2><p class="sub">2026.11 · 공통수학2 세특 탐구</p><p>합집합·교집합과 OR·AND의 닮음에서 출발해 카르노 맵, NAND 변환, 회로 동치 검증, 논리 잠금과 SAT 공격까지 따라갔습니다.</p></div></template>
+<template id="p-rep" data-crumb="프로젝트 · 07"><div class="leaf"><h2>복제의 오류와 창의성</h2><p class="sub">2026.10 · 팀 탐구 보고서</p><p>태초의 복제자에서 생기는 복제 오류와, 사람 사이에서 의견이 전달되며 바뀌는 과정을 비교했습니다. 이를 여러 AI 에이전트가 생성·해석·변형·선택·축적을 나눠 맡는 구조로 확장해 「집단에서의 아이디어 변이와 창의성의 관계 탐구」로 정리했습니다.</p></div></template>
+<template id="p-grade" data-crumb="프로젝트 · 08"><div class="leaf"><h2>AI 채점은 정당한가</h2><p class="sub">2026.10 · 진로 토론 논제</p><p>서논술형 평가에 AI 1차 채점과 사람 2차 검증을 두는 구조를 옹호하는 논증을 세웠습니다. 담임·교과 교사가 학생을 이미 알아 생기는 채점 편향처럼, AI와 무관하게 원래 있던 문제를 근거로 삼았습니다.</p></div></template>
+<template id="p-ht" data-crumb="프로젝트 · 09"><div class="leaf"><h2>캡차 공격·방어 논문</h2><p class="sub">2026.08 · 공격 5단계 · 방어 설계 · 공개 데이터 검증</p><p>제스처 CAPTCHA를 노리는 5단계 공격 묶음과, 라이브니스·챌린지 결속 방어를 공개 데이터 5,296개로 검증했습니다.</p></div></template>
+<template id="p-youth" data-crumb="프로젝트 · 10"><div class="leaf"><h2>청소년 활동 정보 격차</h2><p class="sub">2026.08 · KAIST IP CEO 캠프 팀 프로젝트</p><p>청소년 활동 정보가 흩어져 소수 커뮤니티에서만 도는 문제를 다뤘습니다. 이것이 지역 격차로 이어지는지 원인을 따지고, '지역 내'는 새로움이 아니라 먼저 검증할 범위라고 팀 안에서 정리했습니다.</p></div></template>
+<template id="p-bio" data-crumb="프로젝트 · 11"><div class="leaf"><h2>바이오하이브리드 관류 제어</h2><p class="sub">2026.08 · KAIST IP영재기업인교육원</p><p>웨어러블 PPG와 상황인지 AI로 바이오하이브리드 휴머노이드의 자원 분배를 제어하는 아이디어입니다.</p></div></template>
+<template id="p-logicj" data-crumb="프로젝트 · 12"><div class="leaf"><h2>논리의 정당성</h2><p class="sub">2026.08 · 개인 사유 글</p><p>사람들이 논리를 왜 의심 없이 받아들이는지, 모순이 있어도 참인 논리가 가능한지 따졌습니다. 논리를 정당화하는 논증이 다시 논리를 쓰는 순환 문제를 스스로 짚었습니다.</p></div></template>
+<template id="p-cnn" data-crumb="프로젝트 · 13"><div class="leaf"><h2>수질 CNN 분류</h2><p class="sub">2026.07 · MobileNetV2 · Grad-CAM</p><p>정확도 47.8%라는 '실패'를 통제되지 않은 웹 이미지의 한계라는 발견으로 다시 읽었습니다.</p></div></template>
+<template id="p-flow" data-crumb="프로젝트 · 14"><div class="leaf"><h2>대화 흐름 시각화</h2><p class="sub">2026.07 · React · FastAPI · Gemini API</p><p>대화 구조를 노드-엣지 다이어그램으로 그리고, 사용자와 AI의 추론 경로를 두 개의 뇌로 나란히 비교하는 그래프를 구상했습니다.</p></div></template>
+<template id="p-rocket" data-crumb="프로젝트 · 15"><div class="leaf"><h2>재사용 발사체와 특허</h2><p class="sub">2026.07 · KAIST IP영재기업인교육원 보고서</p><p>재사용 발사체 보고서를 쓰고, 핵심 기술이 실제 특허에 드러나는지 특허 데이터를 내려받아 분석했습니다. 스페이스X는 핵심 로켓 특허가 거의 보이지 않아 분석 대상을 테슬라로 바꿨습니다.</p></div></template>
+
+<template id="v-about" data-crumb="소개">
+<div class="rows list">
+<button class="row" data-go="a-goal"><span class="k">되고 싶은 연구자</span><span class="v">보안 연구자</span></button>
+<button class="row" data-go="a-how"><span class="k">연구하는 방식</span><span class="v">만들고 · 공격하고 · 좁힌다</span></button>
+<button class="row" data-go="a-pick"><span class="k">연구를 고르는 기준</span><span class="v">나만 할 수 있는가</span></button>
+<button class="row" data-go="a-read"><span class="k">읽고 생각하는 것</span><span class="v">GEB · 이기적 유전자</span></button>
+</div>
+</template>
+
+<template id="a-goal" data-crumb="소개 · 목표"><div class="leaf"><h2>나는 이런 연구자가 되고 싶습니다</h2><p>목표는 대학이나 연구소에서 일하는 <b>보안 연구자</b>입니다. 특히 컴퓨터 화면을 보고 클릭하는 AI 에이전트가 통과하지 못하는 <b>인간 검증 방식</b>을 설계하고, 그것을 스스로 공격해 검증하는 연구를 하고 싶습니다.</p><p>인지과학은 저에게 목적지가 아니라 설계 근거입니다. "사람은 하는데 AI는 못 하는 것"이 무엇인지 알아야 그 차이 위에 문제를 지을 수 있기 때문입니다.</p></div></template>
+<template id="a-how" data-crumb="소개 · 방식"><div class="leaf"><h2>연구하는 방식</h2><p>설계 아이디어를 많이 만든다 → AI와 함께 레드팀으로 공격해 좁힌다 → 남은 하나에 집중한다.</p><p>설계, 공격 아이디어, 실험 설계는 제가 직접 쥐고, 반복 계산과 구현은 AI와 나눕니다.</p></div></template>
+<template id="a-pick" data-crumb="소개 · 기준"><div class="leaf"><h2>연구를 고르는 기준</h2><p><b>"이건 나만 할 수 있는 연구인가?"</b></p><p>그리고 처음 이 연구를 시작할 때 품었던 질문, "어떻게 하면 사람과 봇을 구분할 수 있는가"를 계속 붙들고 있습니다.</p></div></template>
+<template id="a-read" data-crumb="소개 · 생각"><div class="leaf"><h2>요즘 읽고 생각하는 것</h2><p>『괴델, 에셔, 바흐』와 『이기적 유전자』를 읽고 있습니다. 마음의 철학, 콜모고로프 복잡도, 밈이 왜 학문적으로 흥미로운 현상인지에 관심이 있습니다.</p><p>직접 쓴 글 「예술의 발전과 캡차의 발전」에서는 이렇게 물었습니다. 미술이 사실 묘사에서 추상으로 넓어졌듯 캡차도 바뀌어 왔는데, <b>캡차의 정답이 꼭 하나로 모일 필요가 없다면?</b> 결국 "사람다움을 어떻게 정의할 것인가"라는 질문으로 이어집니다.</p></div></template>
+
+<template id="v-contact" data-crumb="연락">
+<div class="rows">
+<a class="row" href="mailto:mukgore20@gmail.com"><span class="k">mail</span><span class="v">mukgore20@gmail.com</span></a>
+<a class="row" href="https://github.com/mukgore/handcaptcha"><span class="k">github</span><span class="v">mukgore/handcaptcha</span></a>
+<a class="row" href="https://www.instagram.com/mukgore20/"><span class="k">ig.</span><span class="v">@mukgore20</span></a>
+</div>
+</template>
+<style>a.row{text-decoration:none}</style>
+
+<script>
+(function(){
+var stage=document.getElementById('stage'),bc=document.getElementById('bc'),A=document.getElementById('faceA'),B=document.getElementById('faceB'),vp=document.getElementById('viewport'),crumb=document.getElementById('crumb'),backBtn=document.getElementById('backBtn'),hint=document.getElementById('hint');
+var flipped=false,rx=0,ry=0,stack=[],reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var gA=document.createElement('div');gA.className='glare';A.appendChild(gA);
+var gB=document.createElement('div');gB.className='glare';B.appendChild(gB);
+function apply(){bc.style.transform='rotateX('+rx+'deg) rotateY('+(ry+(flipped?180:0))+'deg)';}
+stage.addEventListener('pointermove',function(e){if(reduce)return;var r=bc.getBoundingClientRect();var x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));if(flipped)return;var k=1;ry=(x-0.5)*24*k*(flipped?-1:1);rx=-(y-0.5)*18*k;var g=(flipped?gB:gA);g.style.setProperty('--gx',((flipped?1-x:x)*100)+'%');g.style.setProperty('--gy',(y*100)+'%');if(!bc.classList.contains('flipping'))apply();});
+stage.addEventListener('pointerleave',function(){rx=0;ry=0;apply();});
+function flip(to){bc.classList.add('flipping');flipped=to;rx=0;ry=0;apply();A.setAttribute('aria-hidden',to?'true':'false');B.setAttribute('aria-hidden',to?'false':'true');hint.textContent=to?'항목을 눌러 들어가고, 앞면을 눌러 돌아오세요':'명함을 움직여 보고, 눌러서 뒤집어 보세요';setTimeout(function(){bc.classList.remove('flipping');},750);}
+function show(id,dir){var t=document.getElementById(id);if(!t)return;var base=t.getAttribute('data-crumb')||'';var frag=t.content.cloneNode(true);var list=frag.querySelector('.rows.list');var v=document.createElement('div');v.className='view'+(dir<0?' backward':'');vp.innerHTML='';crumb.textContent=base;backBtn.textContent=stack.length>1?'← 뒤로':'← 앞면';
+var leafOnly=!list&&frag.querySelector('.leaf');
+if(list||leafOnly){var items=list?Array.prototype.map.call(list.querySelectorAll('[data-go]'),function(b){return{id:b.getAttribute('data-go'),k:b.querySelector('.k').textContent};}):[{id:id,k:(frag.querySelector('.leaf h2')||{}).textContent||base}];var cur=-1;vp.classList.add('has-scrub');var sw=document.createElement('div');sw.className='sw';var pane=document.createElement('div');pane.className='pane';var sc=document.createElement('div');sc.className='scrub';sc.tabIndex=0;sc.setAttribute('role','slider');sc.setAttribute('aria-label','세부 항목');sw.appendChild(pane);sw.appendChild(sc);v.appendChild(sw);vp.appendChild(v);
+function fits(){return pane.scrollHeight<=pane.clientHeight+1;}
+function paginate(leaf){pane.innerHTML='';pane.appendChild(leaf);if(fits())return[leaf];var head=[],units=[];Array.prototype.forEach.call(leaf.children,function(c){if(c.tagName==='H2'||(c.classList&&c.classList.contains('sub')))head.push(c);else if(c.tagName==='UL'){Array.prototype.forEach.call(c.children,function(li){units.push({li:li,cls:c.className});});}else units.push({el:c});});var out=[],page=null,ul=null,cnt=0;function fresh(){page=document.createElement('div');page.className='leaf';head.forEach(function(h){page.appendChild(h.cloneNode(true));});ul=null;cnt=0;pane.innerHTML='';pane.appendChild(page);}function add(u){if(u.li){if(!ul||ul.className!==u.cls){ul=document.createElement('ul');ul.className=u.cls;page.appendChild(ul);}ul.appendChild(u.li.cloneNode(true));return function(){ul.removeChild(ul.lastChild);if(!ul.children.length){page.removeChild(ul);ul=null;}};}ul=null;var e=u.el.cloneNode(true);page.appendChild(e);return function(){page.removeChild(e);};}fresh();units.forEach(function(u){var undo=add(u);cnt++;if(!fits()&&cnt>1){undo();out.push(page);fresh();add(u);cnt=1;}});out.push(page);return out;}
+var pages=[];items.forEach(function(it){var tt=document.getElementById(it.id);if(!tt)return;var lf=tt.content.cloneNode(true).querySelector('.leaf');if(!lf)return;var ps=paginate(lf);ps.forEach(function(p,j){pages.push({node:p,k:it.k+(ps.length>1?' '+(j+1)+'/'+ps.length:'')});});});pane.innerHTML='';var n=pages.length;sc.setAttribute('aria-valuemin','1');sc.setAttribute('aria-valuemax',String(n));if(n<2)sw.classList.add('single');var ticks=pages.map(function(it){var s=document.createElement('span');s.className='tick';var l=document.createElement('span');l.className='lbl';l.textContent=it.k;s.appendChild(l);sc.appendChild(s);return s;});
+function setA(i){if(i===cur)return;var d=i>cur?1:-1;cur=i;ticks.forEach(function(s,j){s.classList.toggle('on',j===i);});var pv=document.createElement('div');pv.className='view'+(d<0?' backward':'');pv.appendChild(pages[i].node.cloneNode(true));pane.innerHTML='';pane.appendChild(pv);pane.scrollTop=0;crumb.textContent=base+(n>1?' · '+(i+1)+'/'+n:'');sc.setAttribute('aria-valuenow',String(i+1));sc.setAttribute('aria-valuetext',pages[i].k);}
+function at(e){var r=sc.getBoundingClientRect();var i=Math.floor((e.clientY-r.top)/r.height*n);setA(Math.max(0,Math.min(n-1,i)));}
+sc.addEventListener('pointerdown',function(e){try{sc.setPointerCapture(e.pointerId);}catch(_){}at(e);e.preventDefault();});sc.addEventListener('pointermove',at);sc.addEventListener('wheel',function(e){e.preventDefault();setA(Math.max(0,Math.min(n-1,cur+(e.deltaY>0?1:-1))));},{passive:false});sc.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();setA(Math.min(n-1,cur+1));}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();setA(Math.max(0,cur-1));}});setA(0);}
+else{vp.classList.remove('has-scrub');v.appendChild(frag);vp.appendChild(v);vp.scrollTop=0;v.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){stack.push(b.getAttribute('data-go'));show(b.getAttribute('data-go'),1);});});}}
+function openCard(){if(flipped)return;stack=['v-root'];show('v-root',1);flip(true);setTimeout(function(){backBtn.focus({preventScroll:true});},400);}
+A.addEventListener('click',openCard);
+A.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard();}});
+function goBack(){if(stack.length>1){stack.pop();show(stack[stack.length-1],-1);}else{flip(false);setTimeout(function(){A.focus({preventScroll:true});},400);}}
+backBtn.addEventListener('click',goBack);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&flipped)goBack();});
+})();
+</script>
+<style>
+body{font-family:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;letter-spacing:-0.015em}
+.name{font-family:"Black Han Sans",sans-serif;font-weight:400;letter-spacing:-0.02em}
+.leaf h2,.row .k,.meta-a .school,.leaf .sub{font-family:"Black Han Sans",sans-serif;font-weight:400;font-style:normal;letter-spacing:0}
+.row .v,.leaf p,.leaf li,.leaf .cap{font-family:"IBM Plex Sans KR",Pretendard,sans-serif}
+.corner,.crumb,.back{font-family:"Black Han Sans",sans-serif;font-style:normal;font-weight:400;font-size:clamp(11px,2.4cqw,18px);letter-spacing:.02em}
+.meta-a{font-family:"Black Han Sans",sans-serif;font-size:clamp(9.5px,1.95cqw,14px);letter-spacing:.02em;line-height:1.65}
+.meta-a .school{font-size:1em}
+.leaf .sub{font-size:clamp(11px,2.1cqw,15px)}
+.leaf .cap{font-style:normal;font-size:clamp(10.5px,2cqw,14px)}
+.row{padding:1.9cqw 0;transition:none}
+.row *{pointer-events:none}
+.row .k,.row .v{transition:color .25s ease}
+.viewport.has-scrub{overflow:hidden}
+.sw{position:absolute;inset:2cqw 4cqw 4.5cqw 6.5cqw;display:grid;grid-template-columns:1fr auto;gap:2.5cqw}
+.pane{overflow:auto;min-height:0;padding-right:1.5cqw;scrollbar-width:thin;scrollbar-color:var(--c2) transparent}
+.scrub{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;width:10cqw;min-width:48px;padding:.6cqw 0;cursor:ns-resize;touch-action:none;outline:none;user-select:none;-webkit-user-select:none}
+.scrub:before{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;background:rgba(192,194,157,.22)}
+.scrub:focus-visible:before{background:var(--c4)}
+.tick{position:relative;display:block;height:2px;width:2.6cqw;min-width:12px;background:var(--c3);transition:width .2s ease,background .2s ease}
+.tick.on{width:5.5cqw;min-width:24px;background:var(--c5)}
+.tick .lbl{position:absolute;right:calc(100% + 6px);top:50%;transform:translateY(-50%);white-space:nowrap;font-family:"Black Han Sans",sans-serif;font-size:clamp(10px,1.9cqw,13px);color:var(--c4);background:var(--c1);padding:1px 4px;border-radius:3px;opacity:0;transition:opacity .2s;pointer-events:none}
+.tick.on .lbl{opacity:1}
+.scrub:hover .tick:not(.on){background:var(--c6)}
+</style>
+<style>
+body,button,.name,.leaf h2,.row .k,.row .v,.meta-a,.meta-a .school,.leaf .sub,.leaf .cap,.leaf p,.leaf li,.corner,.crumb,.back,.tick .lbl,.hint{font-family:"IBM Plex Sans KR","Pretendard Variable",Pretendard,sans-serif;font-style:normal}
+.name{font-weight:700;letter-spacing:-0.06em}
+.leaf h2{font-weight:700;letter-spacing:-0.035em}
+.row .k,.meta-a .school,.tick .lbl{font-weight:600;letter-spacing:-0.02em}
+.corner,.crumb,.back,.leaf .sub{font-weight:500;letter-spacing:0}
+.leaf b{font-weight:600}
+.row .v,.leaf p,.leaf li,.meta-a{font-weight:400;letter-spacing:-0.01em}
+.leaf .cap,.leaf li span,.hint{font-weight:300}
+</style>
+<style>
+.viewport.has-scrub>.view{position:absolute;inset:0}
+.sw{inset:2cqw 5cqw 5cqw 6.5cqw}
+.pane{height:100%}
+.scrub{height:100%;padding:1cqw 0}
+.tick{width:3.6cqw;min-width:16px;height:2px}
+.tick.on{width:7.5cqw;min-width:32px;height:3px}
+.leaf h2{line-height:1.35;padding-top:.2em}
+</style>
+<style>
+.sw{grid-template-columns:1fr auto;gap:3cqw}
+.sw.single{grid-template-columns:1fr}
+.sw.single .scrub{display:none}
+.pane{overflow:auto}
+.scrub{height:auto;align-self:center;justify-content:center;gap:1.5cqw;width:auto;min-width:0;padding:2.5cqw 0 2.5cqw 4cqw}
+.scrub:before{top:2.5cqw;bottom:2.5cqw;width:1px;background:rgba(192,194,157,.18)}
+.tick{height:1px;width:1.4cqw;min-width:7px;background:rgba(192,194,157,.45);border-radius:1px}
+.tick.on{height:1.5px;width:2.8cqw;min-width:14px;background:var(--c5)}
+.tick .lbl{font-size:clamp(9px,1.6cqw,12px);font-weight:500;right:calc(100% + 5px);padding:0 3px;letter-spacing:0}
+</style>
+<style>
+/* 보조 글씨(올리브 회색 #646756)를 더 밝게 */
+.leaf .sub,.leaf li span,.leaf .cap,.rows.list .row .v:after{color:#A9AC8C}
+</style>
+<style>
+.pane .leaf svg{width:auto;max-width:100%;max-height:21cqw;margin:.6cqw 0 1cqw}
+.pane .leaf h2+svg{margin-top:0}
+</style>
+<style>
+#bc{min-height:0;grid-template-rows:100%;grid-template-columns:100%;contain:size layout}
+.face{height:100%;min-height:0}
+.viewport{overflow:hidden}
+.viewport:not(.has-scrub){overflow:auto}
+</style>
+<style>
+.flipcue{position:absolute;right:6.5cqw;top:42%;transform:translateY(-50%);display:flex;align-items:center;gap:1.2cqw;font-family:"IBM Plex Sans KR",sans-serif;font-weight:500;font-size:clamp(10px,1.8cqw,13px);letter-spacing:.12em;color:var(--c6);pointer-events:none;z-index:3}
+.fc-a{position:relative;display:block;width:6cqw;min-width:28px;height:1px;background:var(--c5);animation:fcnudge 1.8s ease-in-out infinite}
+.fc-a i{position:absolute;right:0;top:50%;width:1.4cqw;min-width:7px;height:1.4cqw;min-height:7px;border-top:1px solid var(--c5);border-right:1px solid var(--c5);transform:translateY(-50%) rotate(45deg)}
+@keyframes fcnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(1.2cqw)}}
+.a:hover .fc-t{color:var(--c4)}
+.fc-svg{display:block;width:6.5cqw;min-width:30px;height:auto;overflow:visible;animation:fcnudge 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.fc-svg{animation:none}}
+</style>
+<style>
+.meta-a{z-index:4}
+.meta-a a.cl{color:inherit;text-decoration:none;border-bottom:1px solid transparent;padding:.15em 0;cursor:pointer;transition:color .2s,border-color .2s}
+.meta-a a.cl:hover,.meta-a a.cl:focus-visible{color:var(--c5);border-bottom-color:var(--c5);outline:none}
+</style>
+</body>
+</html>
